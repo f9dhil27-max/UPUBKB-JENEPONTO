@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uji Dimensi Kendaraan Bermotor</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef0f2;--card:#fff;--ink:#1b2430;--mute:#5d6b7a;--line:#cfd6dd;--sig:#f2b705;--ok:#1f7a3d;--okbg:#e2f3e7;--no:#b3261e;--nobg:#fbe4e2;--na:#7a6a1f;--nabg:#fbf3d0;--head:#1b2430;--headink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12171d;--card:#1c242d;--ink:#e8edf2;--mute:#9aa8b6;--line:#34414e;--ok:#6fd08c;--okbg:#17301f;--no:#ff8f86;--nobg:#3a1c1a;--na:#e6cf6a;--nabg:#332d12;--head:#0b0f13}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12171d;--card:#1c242d;--ink:#e8edf2;--mute:#9aa8b6;--line:#34414e;--ok:#6fd08c;--okbg:#17301f;--no:#ff8f86;--nobg:#3a1c1a;--na:#e6cf6a;--nabg:#332d12;--head:#0b0f13}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--head);color:var(--headink);padding:18px 16px 14px;border-bottom:6px solid var(--sig)}
+header h1{margin:0;font-size:1.3rem;letter-spacing:.2px}
+header p{margin:4px 0 0;font-size:.85rem;opacity:.8}
+main{max-width:760px;margin:0 auto;padding:12px}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:12px 12px 6px}
+legend{font-weight:700;padding:0 6px;font-size:.95rem}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px;margin-bottom:8px}
+label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mute);gap:3px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:40px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--sig);outline-offset:1px}
+label.c{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:.9rem;min-height:40px}
+label.c input{width:20px;min-height:20px;height:20px}
+.hide{display:none!important}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+button{font:inherit;font-weight:600;border:0;border-radius:4px;padding:11px 16px;background:var(--sig);color:#1b2430;cursor:pointer}
+button.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#sum{border-radius:6px;padding:14px;margin-bottom:10px;font-weight:700;font-size:1.1rem}
+#sum small{display:block;font-weight:400;font-size:.85rem;margin-top:2px}
+.sum-ok{background:var(--okbg);color:var(--ok)}.sum-no{background:var(--nobg);color:var(--no)}.sum-na{background:var(--nabg);color:var(--na)}
+.r{background:var(--card);border:1px solid var(--line);border-left-width:6px;border-radius:4px;padding:9px 11px;margin-bottom:7px}
+.r.ok{border-left-color:var(--ok)}.r.no{border-left-color:var(--no)}.r.na{border-left-color:var(--sig)}
+.r b{display:block}.r span{font-size:.82rem;color:var(--mute)}
+.r em{font-style:normal;font-weight:700;font-size:.8rem}
+.r.ok em{color:var(--ok)}.r.no em{color:var(--no)}.r.na em{color:var(--na)}
+footer{font-size:.75rem;color:var(--mute);padding:6px 0 24px}
+@media print{header,.btns,form{display:none}body{background:#fff}.r,#sum{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>Uji Dimensi Kendaraan Bermotor</h1><p>Pemeriksaan kesesuaian dimensi sesuai PP 55/2012 dan Surat Edaran Dirjen Hubdat</p></header>
+<main>
+<form id="f" onsubmit="return false">
+<fieldset><legend>Identitas</legend><div class="g">
+<label>No. uji / Nomor kendaraan<input id="id" placeholder="mis. B 1234 XYZ"></label>
+<label>Jenis kendaraan<select id="jenis"><option value="bt">Mobil Barang bak terbuka</option><option value="bc">Mobil Barang bak tertutup</option><option value="bus">Mobil Bus</option><option value="pk">Mobil Penumpang khusus (ambulans, jenazah)</option></select></label>
+<label id="lk">Konfigurasi sumbu<select id="konfig"><option value="1.1">1.1</option><option value="r3">1.1 roda tiga</option><option value="1.2" selected>1.2</option><option value="1.22">1.22</option></select></label>
+<label>JBB (kg)<input id="jbb" type="number" inputmode="decimal"></label>
+<label>JBI (kg)<input id="jbi" type="number" inputmode="decimal"></label>
+</div><label class="c"><input type="checkbox" id="trail"> Dilengkapi kereta gandengan / tempelan</label></fieldset>
+
+<fieldset><legend>Dimensi kendaraan (mm)</legend><div class="g">
+<label>Panjang<input id="P" type="number" inputmode="decimal"></label>
+<label>Lebar<input id="L" type="number" inputmode="decimal"></label>
+<label>Tinggi<input id="T" type="number" inputmode="decimal"></label>
+<label>Sudut pergi (°)<input id="sp" type="number" inputmode="decimal"></label>
+<label>Jarak sumbu (wheelbase)<input id="wb" type="number" inputmode="decimal"></label>
+<label>FOH (julur depan)<input id="foh" type="number" inputmode="decimal"></label>
+<label>ROH aktual (julur belakang)<input id="roh" type="number" inputmode="decimal"></label>
+<label>ROH chassis asli pabrik<input id="rohp" type="number" inputmode="decimal"></label>
+<label>Tebal bumper tambahan<input id="bmp" type="number" inputmode="decimal" value="0"></label>
+</div></fieldset>
+
+<fieldset class="barang"><legend>Bak muatan Mobil Barang (mm)</legend><div class="g">
+<label>Jenis muatan<select id="muat"><option value="curah">Curah</option><option value="non">Non-curah (bak besi/kayu + teralis)</option><option value="sampah">Sampah rumah tangga</option></select></label>
+<label>Jarak belakang kabin ke bak<input id="kb" type="number" inputmode="decimal"></label>
+<label>Jarak dinding belakang bak ke ujung chassis (negatif jika bak melewati)<input id="ub" type="number" inputmode="decimal"></label>
+<label>Lebar kabin<input id="lkab" type="number" inputmode="decimal"></label>
+<label>Lebar ban terluar sumbu 2/belakang<input id="lban" type="number" inputmode="decimal"></label>
+<label>Lebar bak<input id="lbak" type="number" inputmode="decimal"></label>
+<label>Tinggi dalam bak (di luar teralis)<input id="tb" type="number" inputmode="decimal"></label>
+<label>Tinggi total bak samping + teralis<input id="tt" type="number" inputmode="decimal"></label>
+<label>Tinggi ujung landasan/badan dari jalan<input id="tl" type="number" inputmode="decimal"></label>
+<label>Jarak sumbu belakang ke sisi terluar belakang<input id="jsb" type="number" inputmode="decimal"></label>
+</div>
+<label class="c"><input type="checkbox" id="dump"> Dump truck</label>
+<label class="c"><input type="checkbox" id="rendah"> Tinggi bak lebih rendah dari jendela kabin belakang</label>
+<label class="c"><input type="checkbox" id="teralis"> Teralis terpasang di jendela kabin belakang</label>
+<label class="c"><input type="checkbox" id="perisai"> Perisai kolong terpasang</label></fieldset>
+
+<fieldset class="bus"><legend>Mobil Bus</legend><div class="g">
+<label>Kategori bus<select id="bk"><option value="kecil">Bus kecil</option><option value="sedang">Bus sedang</option><option value="besar">Bus besar</option><option value="maxi">Bus maxi</option><option value="gandeng">Bus gandeng / tempel</option><option value="tingkat">Bus tingkat</option></select></label>
+<label>Jumlah tempat duduk<input id="seat" type="number" inputmode="numeric"></label>
+<label>Akses keluar darurat per sisi (kanan/kiri)<input id="exits" type="number" inputmode="numeric"></label>
+<label>Lebar lorong (mm)<input id="aisle" type="number" inputmode="decimal"></label>
+<label>Lebar pintu penumpang utama (mm)<input id="pw1" type="number" inputmode="decimal"></label>
+<label>Lebar pintu belakang (mm, 0 jika tidak ada)<input id="pw2" type="number" inputmode="decimal"></label>
+<label>Tinggi pintu (mm)<input id="ph" type="number" inputmode="decimal"></label>
+<label>Tinggi anak tangga terbawah (mm)<input id="st" type="number" inputmode="decimal"></label>
+<label>Tinggi ruang penumpang (mm)<input id="tr" type="number" inputmode="decimal"></label>
+<label class="c"><input type="checkbox" id="stand"> Ada tempat berdiri</label>
+<label class="c"><input type="checkbox" id="rdoor"> Ada pintu belakang lebar ≥ 430 mm (akses keluar dikurangi satu)</label>
+<label>Letak mesin<select id="mesin"><option value="d">Depan</option><option value="b">Belakang</option></select></label>
+</div>
+<label class="c"><input type="checkbox" id="exdoor"> Salah satu akses keluar darurat berupa pintu</label>
+<label class="c"><input type="checkbox" id="seatfold"> Kursi dekat akses keluar mudah dilipat/dilepas, akses bertanda &amp; ada petunjuk</label>
+<label class="c"><input type="checkbox" id="pdoor"> Pintu pengemudi sesuai (mesin depan: hanya untuk teknisi; mesin belakang: tidak ada)</label>
+<label class="c"><input type="checkbox" id="palu"> Palu pemecah kaca</label>
+<label class="c"><input type="checkbox" id="apar"> Alat pemadam kebakaran</label>
+<label class="c"><input type="checkbox" id="kdp"> Alat kendali darurat pintu utama, min. 2 di tiap sisi kiri-kanan</label>
+<label class="c"><input type="checkbox" id="lam"> Kaca depan Laminated</label>
+<label class="c"><input type="checkbox" id="tem"> Kaca samping &amp; belakang Tempered</label>
+<label class="c"><input type="checkbox" id="belt"> Sabuk keselamatan (2/3 titik)</label>
+<label class="c"><input type="checkbox" id="kd"> Tempat duduk terikat kuat, bukan knock down</label></fieldset>
+
+<fieldset><legend>Laik jalan &amp; karoseri (PP 55 Psl 58, 64–90)</legend><div class="g">
+<label>Efisiensi rem utama (m/s²)<input id="bu" type="number" inputmode="decimal"></label>
+<label>Efisiensi rem parkir (m/s²)<input id="bp" type="number" inputmode="decimal"></label>
+<label>Kincup roda depan (mm/m)<input id="kc" type="number" inputmode="decimal"></label>
+<label>Suara klakson (dB)<input id="kl" type="number" inputmode="decimal"></label>
+<label>Daya pancar lampu utama (cd)<input id="cd" type="number" inputmode="decimal"></label>
+<label>Radius putar (mm)<input id="rp" type="number" inputmode="decimal"></label>
+<label>Kedalaman alur ban (mm)<input id="ab" type="number" inputmode="decimal"></label>
+<label>Daya mesin (kW)<input id="kw" type="number" inputmode="decimal"></label>
+<label>Lebar tempat duduk pengemudi (mm)<input id="sdw" type="number" inputmode="decimal"></label></div>
+<label class="c"><input type="checkbox" id="pen"> Mobil penarik (JBB diisi = JBKB)</label>
+<label class="c"><input type="checkbox" id="emi"> Emisi gas buang di bawah ambang batas</label>
+<label class="c"><input type="checkbox" id="bis"> Kebisingan di bawah ambang batas</label>
+<label class="c"><input type="checkbox" id="spd"> Alat penunjuk kecepatan akurat</label>
+<label class="c"><input type="checkbox" id="jb"> Bagian permanen terbawah tidak bersentuhan dengan jalan</label>
+<label class="c"><input type="checkbox" id="tnd"> Tanda tulisan tinggi &gt;3.500 mm di ruang pengemudi</label>
+<label class="c"><input type="checkbox" id="krt"> Tanda tulisan kendaraan berat (barang, JBB &gt;12.000 kg)</label>
+<label class="c"><input type="checkbox" id="rpl"> Rem pelambat terpasang (JBB &gt;7.000 kg)</label>
+<label class="c"><input type="checkbox" id="ks1"> Kaca: tahan goresan, bening, aman jika pecah, tidak mengganggu pandangan</label>
+<label class="c"><input type="checkbox" id="ks2"> Pintu tidak terbuka sendiri, engsel di sisi pintu</label>
+<label class="c"><input type="checkbox" id="ks3"> Karoseri kuat dan diikat kukuh pada rangka landasan</label>
+<label class="c"><input type="checkbox" id="ks4"> Tidak ada bagian runcing di dalam kendaraan</label>
+<label class="c"><input type="checkbox" id="ks5"> Tempat tanda nomor depan-belakang + lampu nomor belakang</label>
+<label class="c"><input type="checkbox" id="ks6"> Tempat duduk pengemudi simetris roda kemudi, pandangan bebas</label></fieldset>
+<fieldset><legend>Permohonan &amp; berkas uji berkala (PP 55 Psl 146–148)</legend><div class="g">
+<label>Jenis permohonan<select id="jp"><option value="p">Uji berkala pertama</option><option value="l">Uji berkala berikutnya (perpanjangan)</option></select></label>
+<label>Tanggal uji<input id="duji" type="date"></label>
+<label>Tanggal STNK terbit (uji pertama)<input id="dstnk" type="date"></label>
+<label>Tanggal uji terakhir (perpanjangan)<input id="dlast" type="date"></label></div>
+<label class="c"><input type="checkbox" id="d1"> Fotocopy sertifikat registrasi uji tipe (SRUT)</label>
+<label class="c"><input type="checkbox" id="d2"> Fotocopy identitas pemilik</label>
+<label class="c"><input type="checkbox" id="d3"> Fotocopy bukti kepemilikan</label>
+<label class="c"><input type="checkbox" id="d4"> Fotocopy STNK</label></fieldset>
+<fieldset><legend>Pemeriksaan visual (Psl 149 ayat 3)</legend><div id="vis"></div></fieldset>
+<fieldset><legend>Pemeriksaan manual (Psl 149 ayat 4)</legend><div id="man"></div></fieldset>
+<fieldset><legend>Kereta gandengan/tempelan (Psl 149 ayat 5, 150 ayat 2)</legend>
+<label class="c"><input type="checkbox" id="kg1"> Kemampuan rem lulus</label>
+<label class="c"><input type="checkbox" id="kg2"> Alur ban sesuai</label>
+<label class="c"><input type="checkbox" id="kg3"> Sistem lampu berfungsi</label>
+<label class="c"><input type="checkbox" id="kg4"> Berat, dimensi, dan konstruksi diperiksa</label></fieldset>
+<fieldset><legend>Jadwal uji ulang jika tidak lulus (Psl 153–154)</legend><div class="g">
+<label>Waktu uji ulang<input id="wkt" placeholder="mis. 3 Desember 2026, 09.00"></label>
+<label>Tempat uji ulang<input id="tmp" placeholder="Unit pelaksana uji berkala"></label></div></fieldset>
+<fieldset><legend>Sumber aturan</legend><label class="c"><input type="checkbox" id="se"> Sertakan juga ketentuan SE Dirjen Hubdat &amp; himbauan (di luar PP 55)</label></fieldset>
+<div class="btns"><button id="go">Periksa</button><button class="s" id="prt">Cetak hasil</button><button class="s" id="rst">Kosongkan</button></div>
+</form>
+<section id="out" aria-live="polite"></section>
+<footer>Alat bantu pemeriksaan awal berdasarkan materi DPP IPKBI. Hasil resmi tetap mengikuti peraturan yang berlaku dan keputusan penguji.</footer>
+</main>
+<script>
+const $=i=>document.getElementById(i),N=i=>{const v=$(i).value;return v===''?NaN:+v},C=i=>$(i).checked;
+const R=[];
+function add(l,ref,ok,d){R.push({l,ref,s:ok===null?'na':ok?'ok':'no',d})}
+function has(...a){return a.every(x=>!isNaN(x))}
+function show(){const j=$('jenis').value,b=j==='bt'||j==='bc';
+document.querySelectorAll('.barang').forEach(e=>e.classList.toggle('hide',!b));
+document.querySelectorAll('.bus').forEach(e=>e.classList.toggle('hide',j!=='bus'));
+$('lk').classList.toggle('hide',!b);$('tb').parentElement.classList.toggle('hide',j!=='bt');$('tt').parentElement.classList.toggle('hide',j!=='bt');
+$('lbak').parentElement.classList.toggle('hide',j!=='bt');$('muat').parentElement.classList.toggle('hide',j!=='bt');}
+const curah={'1.1':[[4000,550]],'1.2':[[7500,700],[13000,850]],'1.22':[[21000,1000]]};
+const sampah={r3:[[500,300],[1000,500],[1500,850]],'1.1':[[2500,700],[5500,800],[7000,900]],'1.2':[[8500,1000],[16000,1100]],'1.22':[[24000,1200]]};
+const teralisMax={550:1000,700:1200,850:1300,1000:1400};
+function lim(t,jbi){const r=t.find(x=>jbi<=x[0]);return r?r[1]:null}
+function run(){R.length=0;const j=$('jenis').value,P=N('P'),L=N('L'),T=N('T'),jbb=N('jbb'),jbi=N('jbi'),wb=N('wb'),tr=C('trail');
+const isBus=j==='bus';
+// Umum
+if(has(jbb,jbi))add('JBI tidak melebihi JBB','PP 55 Psl 57',jbi<=jbb,`JBI ${jbi} kg, JBB ${jbb} kg`);
+const pm=isBus&&!tr?13500:tr?18000:12000;
+add(`Panjang maks ${pm} mm`,'PP 55 Psl 54 (1)',has(P)?P<=pm:null,has(P)?`Ukur ${P} mm`:'Panjang belum diisi');
+add('Lebar maks 2.500 mm','PP 55 Psl 54 (2)',has(L)?L<=2500:null,has(L)?`Ukur ${L} mm`:'Lebar belum diisi');
+if(has(T,L)){const m=Math.min(4200,1.7*L);add('Tinggi maks 4.200 mm dan 1,7 x lebar','PP 55 Psl 54 (3)',T<=m,`Ukur ${T} mm, batas ${Math.round(m)} mm`)}else add('Tinggi maks 4.200 mm dan 1,7 x lebar','PP 55 Psl 54 (3)',null,'Tinggi/lebar belum diisi');
+add('Sudut pergi min 8°','PP 55 Psl 54 (4)',has(N('sp'))?N('sp')>=8:null,has(N('sp'))?`Ukur ${N('sp')}°`:'Belum diisi');
+const foh=N('foh'),roh=N('roh'),rohp=N('rohp'),bmp=N('bmp')||0;
+if(has(foh,wb))add('FOH maks 47,5% jarak sumbu','PP 55 Psl 54',foh<=.475*wb,`FOH ${foh} mm, batas ${Math.round(.475*wb)} mm`);else add('FOH maks 47,5% jarak sumbu','PP 55 Psl 54',null,'FOH/jarak sumbu belum diisi');
+if(has(roh,wb))add('ROH maks 62,5% jarak sumbu','PP 55 Psl 54',roh<=.625*wb,`ROH ${roh} mm, batas ${Math.round(.625*wb)} mm`);else add('ROH maks 62,5% jarak sumbu','PP 55 Psl 54',null,'ROH/jarak sumbu belum diisi');
+if(has(roh,rohp))add('ROH sesuai chassis asli pabrik + bumper','PP 55 Psl 54 (catatan)',roh<=rohp+bmp,`ROH ${roh} mm, batas ${rohp+bmp} mm (asli ${rohp} + bumper ${bmp})`);
+// Barang
+if(j==='bt'||j==='bc'){const k=$('konfig').value,kb=N('kb'),ub=N('ub'),dump=C('dump');
+const ringan=C('se')&&has(jbb)&&jbb<=3500;
+if(has(kb,jbb)){const min=ringan?10:(k==='1.22'?200:150);add(`Jarak kabin ke bak min ${min} mm`,ringan?'SE 2/AJ.307/DRJD/2018':'PP 55 Psl 55 (3b)',kb>=min,`Ukur ${kb} mm`)}else add('Jarak kabin ke bak','PP 55 Psl 55 (3b)',null,'Jarak kabin/JBB belum diisi');
+if(has(ub,jbb)){if(ringan)add('Dinding belakang bak ke ujung chassis 0–260 mm','SE 2/AJ.307/DRJD/2018',ub>=0&&ub<=260,`Ukur ${ub} mm`);else add('Bak tidak melewati ujung landasan'+(dump?' (dump truck dikecualikan)':''),'PP 55 Psl 55 (3c)',dump||ub>=0,`Jarak ${ub} mm`)}else add('Posisi belakang bak terhadap chassis','PP 55 Psl 55 (3c)',null,'Belum diisi');
+if(j==='bc'){add('Tinggi bak tertutup maks 4.200 mm dan 1,7 x lebar','PP 55 Psl 55 (5)',has(T,L)?T<=Math.min(4200,1.7*L):null,'Mengikuti tinggi total kendaraan')}
+if(j==='bt'){const lb=N('lbak'),lk=N('lkab'),ln=N('lban');
+if(k==='1.1'||k==='r3'){if(has(lb,lk))add('Lebar bak maks lebar kabin + 50 mm kiri-kanan','PP 55 Psl 55 (3d.2)',lb<=lk+100&&lb<=2500,`Bak ${lb} mm, batas ${Math.min(lk+100,2500)} mm`);else add('Lebar bak sumbu tunggal','PP 55 Psl 55 (3d.2)',null,'Lebar kabin/bak belum diisi')}
+else{if(has(lb,ln))add('Lebar bak maks ban terluar + 50 mm kiri-kanan','PP 55 Psl 55 (3d.1)',lb<=ln+100&&lb<=2500,`Bak ${lb} mm, batas ${Math.min(ln+100,2500)} mm`);else add('Lebar bak sumbu ganda','PP 55 Psl 55 (3d.1)',null,'Lebar ban/bak belum diisi')}
+const m=$('muat').value,tb=N('tb');
+if(m==='sampah'){const mx=has(jbi)?lim(sampah[k]||[],jbi):null;add('Tinggi dalam bak (sampah rumah tangga)','SE AJ.410/1/5/DRJD/2017',has(tb)&&mx!==null?tb<=mx:null,mx!==null?`Batas ${mx} mm, ukur ${isNaN(tb)?'-':tb} mm`:'JBI di luar tabel atau belum diisi')}
+else{const mx=has(jbi)&&k in curah?lim(curah[k],jbi):null;
+if(k==='r3')add('Tinggi dalam bak','SE AJ.307/2/7/DRJD/2003',null,'Roda tiga tidak diatur pada tabel curah umum');else
+add('Tinggi dalam bak maks sesuai JBI','SE AJ.307/2/7/DRJD/2003',has(tb)&&mx!==null?tb<=mx:null,mx!==null?`Batas ${mx} mm, ukur ${isNaN(tb)?'-':tb} mm`:'JBI di luar tabel atau belum diisi');
+if(m==='non'){const tt=N('tt');add('Tinggi total bak samping + teralis','Ketentuan bak non-curah',mx!==null&&has(tt)?tt<=teralisMax[mx]:null,mx!==null?`Batas ${teralisMax[mx]} mm, ukur ${isNaN(tt)?'-':tt} mm`:'Belum lengkap')}}
+if(C('rendah'))add('Teralis di jendela kabin belakang','PP 55 Psl 55 (4)',C('teralis'),C('teralis')?'Terpasang':'Wajib dipasang')}
+const tl=N('tl'),jsb=N('jsb');
+if(has(tl)||has(jsb)){const w=(has(tl)&&tl>700)||(has(jsb)&&jsb>1000);add('Perisai kolong'+(w?' (wajib)':' (tidak wajib)'),'Ketentuan perisai kolong',w?C('perisai'):true,w?(C('perisai')?'Terpasang':'Wajib: tinggi >700 mm atau sumbu belakang >1.000 mm'):'Batas 700 / 1.000 mm tidak terlampaui')}}
+// Bus
+if(isBus){const bk=$('bk').value;const sp={kecil:{j:[3500,5000],p:[0,6000],l:2100},sedang:{j:[5000,8000],p:[0,9000],l:2100},besar:{j:[9000,16000],p:[9000,12000],l:2500},maxi:{j:[16000,24000],p:[12000,13500],l:2500},gandeng:{j:[22000,26000],p:[13500,18000],l:2500},tingkat:{j:[21000,24000],p:[9000,13500],l:2500}}[bk];
+if(has(jbb))add(`JBB bus ${bk} ${sp.j[0]}–${sp.j[1]} kg`,'Jenis mobil bus',jbb>sp.j[0]&&jbb<=sp.j[1],`JBB ${jbb} kg`);
+if(has(P))add(`Panjang bus ${bk} >${sp.p[0]} s/d ${sp.p[1]} mm`,'Jenis mobil bus',P>sp.p[0]&&P<=sp.p[1],`Ukur ${P} mm`);
+if(has(L))add(`Lebar bus ${bk} maks ${sp.l} mm`,'Jenis mobil bus',L<=sp.l,`Ukur ${L} mm`);
+const s=N('seat'),e=N('exits');
+if(has(s)){const need=Math.max(0,(s<=26?1:s<=50?2:s<=80?3:4)-(C('rdoor')?1:0));add(`Akses keluar darurat min ${need} per sisi kanan dan kiri`,'PP 55 Psl 83',has(e)?e>=need:null,has(e)?`Ada ${e}, dibutuhkan ${need}`:'Jumlah akses belum diisi');
+if(s>=27)add('Salah satu akses keluar berupa pintu','Akses keluar darurat',C('exdoor'),'Wajib untuk ≥27 tempat duduk')}else add('Akses keluar darurat','Akses keluar darurat',null,'Jumlah tempat duduk belum diisi');
+add('Kursi dekat akses keluar & penandaan','Akses keluar darurat',C('seatfold'),'Mudah dilipat/dilepas, bertanda, ada petunjuk');
+add('Pintu pengemudi sesuai letak mesin','Pintu pengemudi',C('pdoor'),$('mesin').value==='d'?'Mesin depan: hanya untuk teknisi':'Mesin belakang: tanpa pintu pengemudi');
+if(has(N('aisle')))add('Lebar lorong min 350 mm','Tempat duduk penumpang',N('aisle')>=350,`Ukur ${N('aisle')} mm`);
+[['palu','Palu pemecah kaca'],['apar','Alat pemadam kebakaran'],['kdp','Alat kendali darurat pintu utama (min 2 tiap sisi)'],['lam','Kaca depan Laminated'],['tem','Kaca samping & belakang Tempered'],['belt','Sabuk keselamatan'],['kd','Tempat duduk terikat kuat, bukan knock down']].forEach(([i,l])=>add(l,'Himbauan Dirjen Hubdat / PP 55 Psl 58',C(i),C(i)?'Ada/sesuai':'Belum terpenuhi'))}
+render()}
+function extra(){const j=$('jenis').value,T=N('T'),jbb=N('jbb'),tr=C('trail'),s=N('seat');
+const rng=(l,ref,id,lo,hi,u)=>{const v=N(id);add(l,ref,has(v)?v>=lo&&v<=hi:null,has(v)?`Ukur ${v} ${u}`:'Belum diisi')};
+const yes=(l,ref,id,m)=>add(l,ref,C(id),C(id)?'Sesuai':m);
+rng('Efisiensi rem utama ≥ 5 m/s²','PP 55 Psl 67','bu',5,1e9,'m/s²');rng('Efisiensi rem parkir ≥ 5 m/s²','PP 55 Psl 67','bp',5,1e9,'m/s²');
+rng('Kincup roda depan ±5 mm/m','PP 55 Psl 68','kc',-5,5,'mm/m');rng('Suara klakson 83–118 dB','PP 55 Psl 69','kl',83,118,'dB');
+rng('Daya pancar lampu utama ≥ 12.000 cd','PP 55 Psl 70','cd',12000,1e9,'cd');rng(`Radius putar maks ${tr?18000:12000} mm`,'PP 55 Psl 71','rp',0,tr?18000:12000,'mm');
+rng('Alur ban min 1 mm','PP 55 Psl 73','ab',1,1e9,'mm');
+const kw=N('kw'),rt=C('pen')?5.5:4.5;if(has(kw,jbb))add(`Daya mesin ≥ ${rt} kW per 1.000 kg ${C('pen')?'JBKB':'JBB'}`,'PP 55 Psl 74',kw/(jbb/1000)>=rt,`${(kw/(jbb/1000)).toFixed(2)} kW/ton`);else add(`Daya mesin ≥ ${rt} kW per 1.000 kg`,'PP 55 Psl 74',null,'Daya/JBB belum diisi');
+yes('Emisi gas buang','PP 55 Psl 65','emi','Melebihi ambang batas atau belum diuji');yes('Kebisingan suara','PP 55 Psl 66','bis','Melebihi ambang batas atau belum diuji');yes('Akurasi alat penunjuk kecepatan','PP 55 Psl 72','spd','Belum sesuai');
+yes('Jarak bebas: bagian terbawah tidak menyentuh jalan','PP 55 Psl 54 (1e)','jb','Belum sesuai');
+if(has(T)&&T>3500)yes('Tanda tulisan untuk tinggi >3.500 mm','PP 55 Psl 54 (3-4)','tnd','Wajib dipasang');
+if((j==='bt'||j==='bc')&&has(jbb)&&jbb>12000)yes('Tanda tulisan kendaraan berat','PP 55 Psl 89','krt','Wajib untuk JBB >12.000 kg');
+if(has(jbb)&&jbb>7000)yes('Rem pelambat','PP 55 Psl 80','rpl','Wajib untuk JBB >7.000 kg');
+rng('Lebar tempat duduk pengemudi ≥ 400 mm','PP 55 Psl 58 (9)','sdw',400,1e9,'mm');
+[['ks1','Kaca memenuhi syarat','Psl 58 (4)'],['ks2','Pintu dan engsel','Psl 58 (6-7)'],['ks3','Karoseri kuat dan terikat rangka','Psl 58 (2)'],['ks4','Tanpa bagian runcing di dalam','Psl 58 (2c)'],['ks5','Tempat tanda nomor + lampu belakang','Psl 58 (10)'],['ks6','Posisi tempat duduk pengemudi','Psl 58 (9)']].forEach(a=>yes(a[1],'PP 55 '+a[2],a[0],'Belum terpenuhi'));
+if(j==='bus'){if(has(s))add('Mobil Bus untuk >7 penumpang','PP 55 Psl 61 (3)',s>7,`${s} tempat duduk`);
+const a=N('pw1'),b=N('pw2')||0;if(has(s,a))add('Pintu penumpang sesuai kapasitas','PP 55 Psl 81',s<15?a>=650:(a>=1200||(a>=550&&b>=650)),`Utama ${a} mm, belakang ${b} mm`);
+if(has(N('ph'),T)&&T>2250)rng('Tinggi pintu ≥ 1.900 mm (bus >2.250 mm)','PP 55 Psl 81 (2b)','ph',1900,1e9,'mm');
+rng('Anak tangga terbawah ≤ 350 mm','PP 55 Psl 81 (4)','st',0,350,'mm');
+rng(`Tinggi ruang penumpang ≥ ${C('stand')?1700:1500} mm`,'PP 55 Psl 82','tr',C('stand')?1700:1500,1e9,'mm')}
+const dt=id=>$(id).value?new Date($(id).value):null,du=dt('duji'),jp=$('jp').value;
+[['d1','SRUT'],['d2','Identitas pemilik'],['d3','Bukti kepemilikan'],['d4','STNK']].forEach(a=>add('Berkas: '+a[1],'PP 55 Psl 148',C(a[0])?true:null,C(a[0])?'Lengkap':'Belum dilampirkan'));
+if(jp==='p'){const ds=dt('dstnk');add('Uji berkala pertama setelah 1 tahun sejak STNK terbit','PP 55 Psl 146 (1)',ds&&du?du>=new Date(ds.getFullYear()+1,ds.getMonth(),ds.getDate()):null,ds&&du?'STNK terbit '+$('dstnk').value:'Tanggal STNK/uji belum diisi')}
+if(jp==='l'){const dl=dt('dlast');add('Uji dilakukan sebelum masa berlaku 6 bulan berakhir','PP 55 Psl 146 (2-3)',dl&&du?du<=new Date(dl.getFullYear(),dl.getMonth()+6,dl.getDate()):null,dl&&du?'Uji terakhir '+$('dlast').value:'Tanggal uji terakhir belum diisi')}
+const grp=(l,ref,arr,p)=>{const miss=arr.filter((x,i)=>(!x[1]||x[1]===j)&&!C(p+i)).map(x=>x[0]);add(l,ref,miss.length?null:true,miss.length?'Belum diperiksa/sesuai: '+miss.join(', '):'Semua butir sesuai')};
+grp('Pemeriksaan visual','PP 55 Psl 149 (3)',V,'v');grp('Pemeriksaan manual','PP 55 Psl 149 (4)',M,'m');
+if(tr)[['kg1','Kereta gandengan: kemampuan rem'],['kg2','Kereta gandengan: alur ban'],['kg3','Kereta gandengan: sistem lampu'],['kg4','Kereta gandengan: berat, dimensi, konstruksi']].forEach(a=>add(a[1],'PP 55 Psl 149 (5), 150 (2)',C(a[0])?true:null,C(a[0])?'Sesuai':'Belum diperiksa'));
+if(!C('se'))for(let i=R.length-1;i>=0;i--)if(/^(SE |Jenis mobil bus|Himbauan|Ketentuan bak)/.test(R[i].ref))R.splice(i,1)}
+function render(){extra();const no=R.filter(r=>r.s==='no').length,na=R.filter(r=>r.s==='na').length,ok=R.length-no-na;
+const c=no?'sum-no':na?'sum-na':'sum-ok',t=no?'Tidak lulus':na?'Belum lengkap':'Lulus dimensi';
+$('out').innerHTML=`<div id="sum" class="${c}">${t}<small>${$('id').value?$('id').value+' · ':''}${ok} sesuai, ${no} tidak sesuai, ${na} belum diisi</small></div>`+
+R.sort((a,b)=>({no:0,na:1,ok:2}[a.s]-{no:0,na:1,ok:2}[b.s])).map(r=>`<div class="r ${r.s}"><em>${{ok:'Sesuai',no:'Tidak sesuai',na:'Belum diisi'}[r.s]}</em><b>${r.l}</b><span>${r.d} — ${r.ref}</span></div>`).join('');$('out').insertAdjacentHTML('beforeend',adm(no,na))}
+$('jenis').onchange=()=>{show();$('out').innerHTML=''};
+$('go').onclick=()=>{run();$('out').scrollIntoView({behavior:'smooth'})};
+$('prt').onclick=()=>{run();window.print()};
+$('rst').onclick=()=>{$('f').reset();show();$('out').innerHTML=''};
+const V=[['Nomor dan kondisi rangka'],['Nomor dan tipe motor penggerak'],['Tangki, corong, dan pipa bahan bakar'],['Sistem converter kit (bahan bakar tekanan tinggi)'],['Kondisi dan posisi pipa pembuangan'],['Ukuran roda dan kondisi ban'],['Sistem suspensi'],['Sistem rem utama'],['Penutup lampu dan alat pemantul cahaya'],['Panel instrumen dashboard'],['Kaca spion'],['Spakbor'],['Bentuk bumper'],['Perlengkapan kendaraan'],['Rancangan teknis sesuai peruntukan'],['Fasilitas tanggap darurat (khusus bus)','bus'],['Badan, kaca, engsel, tempat duduk, perisai kolong, pengarah angin (khusus bak tertutup)','bc']];
+const M=[['Penerus daya'],['Sudut bebas kemudi'],['Rem parkir'],['Fungsi lampu dan pemantul cahaya'],['Fungsi penghapus kaca'],['Tingkat kegelapan kaca'],['Fungsi klakson'],['Kondisi dan fungsi sabuk keselamatan'],['Ukuran kendaraan'],['Ukuran tempat duduk, bagian dalam, akses keluar darurat (khusus bus)','bus']];
+$('vis').innerHTML=V.map((x,i)=>`<label class="c"><input type="checkbox" id="v${i}"> ${x[0]}</label>`).join('');
+$('man').innerHTML=M.map((x,i)=>`<label class="c"><input type="checkbox" id="m${i}"> ${x[0]}</label>`).join('');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function adm(no,na){const fails=R.filter(r=>r.s==='no'),d=$('duji').value?new Date($('duji').value):null,fmt=x=>x.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+if(no)return `<div class="r no"><em>Surat keterangan tidak lulus uji</em><b>Psl 153: item, alasan, perbaikan, jadwal uji ulang</b><span>Item tidak lulus: ${fails.map(f=>esc(f.l)+' ('+esc(f.d)+')').join('; ')}.<br>Perbaikan: pemilik wajib memperbaiki item tersebut.<br>Uji ulang: ${esc($('wkt').value||'-')}, ${esc($('tmp').value||'-')}.<br>Uji ulang tidak dihitung pemohon baru kecuali melewati batas waktu (Psl 154).</span></div>`;
+if(na)return '';
+const x=d?new Date(d.getFullYear(),d.getMonth()+6,d.getDate()):null;
+return `<div class="r ok"><em>Bukti lulus uji</em><b>Psl 152, 155–156: kartu uji dan tanda uji</b><span>Terbitkan kartu uji dan tanda uji berupa stiker di kaca depan sisi kiri bawah bagian dalam. Tanda uji memuat nomor kendaraan, JBI/JBKI, daya angkut orang dan barang, muatan sumbu terberat, dan masa berlaku${x?' sampai '+fmt(x):' (6 bulan)'}.</span></div>`}
+$('duji').value=new Date().toISOString().slice(0,10);
+show();
+</script>
+</body>
+</html>
